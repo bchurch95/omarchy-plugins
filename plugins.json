@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "lastUpdated": "2026-08-25T20:10:00Z",
+  "plugins": [
+    {
+      "id": "ben.network",
+      "name": "My Network",
+      "author": "Ben Church",
+      "clonedFrom": "omarchy.network",
+      "repository": "https://github.com/bchurch95/omarchy-network",
+      "description": "Enhanced Wi-Fi and network panel with underlying physical Wi-Fi detection when a VPN is active.",
+      "enabled": true,
+      "category": "Networking"
+    },
+    {
+      "id": "ben.media",
+      "name": "My Media",
+      "author": "Ben Church",
+      "clonedFrom": "omarchy.media",
+      "repository": "https://github.com/bchurch95/omarchy-media",
+      "description": "Enhanced MPRIS media bar widget with dedicated wide next track button, wider hit targets, and pill hover indicators.",
+      "enabled": true,
+      "category": "Media"
+    },
+    {
+      "id": "ben.agents",
+      "name": "My Agents",
+      "author": "Ben Church",
+      "clonedFrom": "omarchy.agents",
+      "repository": "https://github.com/bchurch95/omarchy-agents-plugin",
+      "description": "Native Omarchy bar panel for tracking Claude Code, Codex, and Fireworks token usage and pacing.",
+      "enabled": true,
+      "category": "AI / Development"
+    },
+    {
+      "id": "io.github.thisisgm.omapods",
+      "name": "AirPods",
+      "author": "GM",
+      "repository": "https://github.com/bchurch95/omarchy-pods",
+      "upstream": "https://github.com/thisisgm/omapods",
+      "description": "AirPods in the Omarchy bar: per-pod and case battery, listening modes (ANC, Adaptive, Transparency), and ear detection.",
+      "enabled": true,
+      "category": "Hardware"
+    },
+    {
+      "id": "jkoestinger.vpn",
+      "name": "VPN Switcher",
+      "author": "Justin Koestinger",
+      "repository": "https://github.com/bchurch95/omarchy-vpn-jkoestinger",
+      "upstream": "https://github.com/jkoestinger/vpn",
+      "description": "VPN status and switching across Proton VPN, Mullvad, Windscribe, and NetworkManager profiles.",
+      "enabled": true,
+      "category": "Networking"
+    },
+    {
+      "id": "paulie420.vpn",
+      "name": "Multi-Provider VPN",
+      "author": "paulie420",
+      "repository": "https://github.com/bchurch95/omarchy-vpn",
+      "upstream": "https://github.com/paulie420/omarchy-vpn",
+      "description": "Multi-provider VPN status and control for PIA, WireGuard, and generic CLI profiles.",
+      "enabled": false,
+      "category": "Networking"
+    },
+    {
+      "id": "io.github.zachwilke.mx",
+      "name": "MX Control",
+      "author": "Zach Wilke",
+      "repository": "https://github.com/zachwilke/mx",
+      "description": "Logi Options+ integration for Logitech MX Master mice and keyboards in the status bar.",
+      "enabled": true,
+      "category": "Hardware"
+    },
+    {
+      "id": "isaact135.network-shares",
+      "name": "Network Shares",
+      "author": "Isaac",
+      "repository": "https://github.com/isaact135/network-shares",
+      "description": "Mount, browse, and manage SMB/CIFS network shares directly from the Omarchy bar.",
+      "enabled": true,
+      "category": "Networking"
+    },
+    {
+      "id": "nosignal.omasend",
+      "name": "Omasend",
+      "author": "Gavin Nugent",
+      "repository": "https://github.com/bchurch95/omasend-quattro",
+      "upstream": "https://github.com/nosignal/omasend",
+      "description": "LocalSend-compatible LAN and tailnet file transfer and messaging integrated into Omarchy.",
+      "enabled": true,
+      "category": "Utilities"
+    },
+    {
+      "id": "jankeesvw.time-machine",
+      "name": "Time Machine",
+      "author": "Jankees",
+      "repository": "https://github.com/jankeesvw/time-machine",
+      "description": "Scheduled restic backups with snapshot browser and destination selector.",
+      "enabled": true,
+      "category": "System / Backup"
+    }
+  ]
+}
