@@ -7,6 +7,13 @@ set -euo pipefail
 
 PLUGINS_JSON="$(dirname "$0")/plugins.json"
 
+if ! command -v jq >/dev/null 2>&1; then
+  echo "==> jq is required. Attempting to install jq..."
+  if command -v pacman >/dev/null 2>&1; then
+    sudo pacman -S --noconfirm jq || true
+  fi
+fi
+
 usage() {
   cat <<EOF
 Usage: $0 [command]
@@ -24,7 +31,7 @@ cmd="${1:-status}"
 case "$cmd" in
   install)
     echo "==> Installing Omarchy plugins from $PLUGINS_JSON..."
-    jq -c '.plugins[]' "$PLUGINS_JSON" | while read -r item; do
+    while read -u 3 -r item; do
       id=$(jq -r '.id' <<<"$item")
       repo=$(jq -r '.repository' <<<"$item")
       enabled=$(jq -r '.enabled' <<<"$item")
@@ -34,11 +41,7 @@ case "$cmd" in
       if [[ -d "$HOME/.config/omarchy/plugins/$id" ]]; then
         echo "    Already installed in ~/.config/omarchy/plugins/$id"
       else
-        if [[ "$repo" == *"acer-aspire14-omarchy-config"* ]]; then
-          echo "    Local plugin $id provided via acer-aspire14-omarchy-config"
-        else
-          omarchy plugin add "$repo" || true
-        fi
+        omarchy plugin add "$repo" --yes < /dev/null || true
       fi
 
       if [[ -n "$branch" && -d "$HOME/.config/omarchy/plugins/$id/.git" ]]; then
@@ -49,7 +52,7 @@ case "$cmd" in
       if [[ "$enabled" == "true" ]]; then
         omarchy plugin enable "$id" 2>/dev/null || true
       fi
-    done
+    done 3< <(jq -c '.plugins[]' "$PLUGINS_JSON")
     echo "==> Done. Restarting Omarchy shell..."
     omarchy restart shell || true
     ;;
@@ -58,12 +61,12 @@ case "$cmd" in
     echo "==> Omarchy Plugin Status:"
     printf "%-36s %-10s %-45s\n" "PLUGIN ID" "ENABLED" "REPOSITORY"
     printf "%-36s %-10s %-45s\n" "---------" "-------" "----------"
-    jq -c '.plugins[]' "$PLUGINS_JSON" | while read -r item; do
+    while read -u 3 -r item; do
       id=$(jq -r '.id' <<<"$item")
       enabled=$(jq -r '.enabled' <<<"$item")
       repo=$(jq -r '.repository' <<<"$item")
       printf "%-36s %-10s %-45s\n" "$id" "$enabled" "$repo"
-    done
+    done 3< <(jq -c '.plugins[]' "$PLUGINS_JSON")
     ;;
 
   export)
