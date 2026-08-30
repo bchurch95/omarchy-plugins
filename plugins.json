@@ -36,7 +36,7 @@
       "id": "ben.apple-music-button",
       "name": "Apple Music Button",
       "author": "Ben Church",
-      "repository": "https://github.com/bchurch95/acer-aspire14-omarchy-config",
+      "repository": "https://github.com/bchurch95/omarchy-apple-music-button",
       "description": "Compact Apple Music bar toggle button and scratchpad controller.",
       "enabled": true,
       "category": "Media"

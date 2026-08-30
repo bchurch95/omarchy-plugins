@@ -25,6 +25,7 @@ Enhanced and maintained forks of Omarchy's core shell plugins:
 | :--- | :--- | :--- | :--- |
 | **My Network** | `ben.network` | Enhanced Wi-Fi bar & panel with physical Wi-Fi and local IP detection when an active VPN tunnel routes default traffic. | [bchurch95/omarchy-network](https://github.com/bchurch95/omarchy-network)<br>`omarchy plugin add https://github.com/bchurch95/omarchy-network --enable` |
 | **My Media** | `ben.media` | Enhanced MPRIS media widget featuring a dedicated wide Next Track button (`󰒭`), enlarged play/pause hit targets, and hover pill highlights. | [bchurch95/omarchy-media](https://github.com/bchurch95/omarchy-media)<br>`omarchy plugin add https://github.com/bchurch95/omarchy-media --enable` |
+| **Apple Music Button** | `ben.apple-music-button` | Compact top bar toggle and dropdown scratchpad controller for the Apple Music web app. | [bchurch95/omarchy-apple-music-button](https://github.com/bchurch95/omarchy-apple-music-button)<br>`omarchy plugin add https://github.com/bchurch95/omarchy-apple-music-button --enable` |
 | **My Agents** | `ben.agents` | Native Omarchy status bar panel tracking Claude Code, Codex, and Fireworks token limits, pacing, and costs. | [bchurch95/omarchy-agents-plugin](https://github.com/bchurch95/omarchy-agents-plugin)<br>`omarchy plugin add https://github.com/bchurch95/omarchy-agents-plugin --enable` |
 
 ---
