@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-08-25T20:10:00Z",
+  "lastUpdated": "2026-08-29T20:48:00Z",
   "plugins": [
     {
       "id": "ben.network",
@@ -18,7 +18,7 @@
       "author": "Ben Church",
       "clonedFrom": "omarchy.media",
       "repository": "https://github.com/bchurch95/omarchy-media",
-      "description": "Enhanced MPRIS media bar widget with dedicated wide next track button, wider hit targets, and pill hover indicators.",
+      "description": "Enhanced MPRIS media bar widget with dedicated wide next track button, wider hit targets, pill hover indicators, and smooth marquee scroll.",
       "enabled": true,
       "category": "Media"
     },
@@ -28,9 +28,49 @@
       "author": "Ben Church",
       "clonedFrom": "omarchy.agents",
       "repository": "https://github.com/bchurch95/omarchy-agents-plugin",
-      "description": "Native Omarchy bar panel for tracking Claude Code, Codex, and Fireworks token usage and pacing.",
+      "description": "Native Omarchy bar panel for tracking Claude Code, Codex, Antigravity, and Fireworks token usage and pacing.",
       "enabled": true,
       "category": "AI / Development"
+    },
+    {
+      "id": "ben.apple-music-button",
+      "name": "Apple Music Button",
+      "author": "Ben Church",
+      "repository": "https://github.com/bchurch95/acer-aspire14-omarchy-config",
+      "description": "Compact Apple Music bar toggle button and scratchpad controller.",
+      "enabled": true,
+      "category": "Media"
+    },
+    {
+      "id": "io.github.jainprashul.omacast",
+      "name": "Oma Cast",
+      "author": "Prashul Jain",
+      "repository": "https://github.com/bchurch95/oma-cast",
+      "upstream": "https://github.com/jainprashul/oma-cast",
+      "description": "Cast audio to Google Cast / Chromecast speakers and groups from the Omarchy status bar via fluxcast.",
+      "enabled": true,
+      "category": "Media / Streaming"
+    },
+    {
+      "id": "io.github.vuhungthang.monitor-studio",
+      "name": "Monitor Studio",
+      "author": "Thang Vu",
+      "repository": "https://github.com/bchurch95/omarchy-monitor-studio",
+      "upstream": "https://github.com/vuhungthang/omarchy-monitor-studio",
+      "description": "Visual multi-monitor layout, resolution, refresh rate, and profile manager for Hyprland.",
+      "enabled": true,
+      "category": "Hardware / Display"
+    },
+    {
+      "id": "omamail",
+      "name": "Omamail",
+      "author": "Jason Lee",
+      "repository": "https://github.com/bchurch95/omamail",
+      "upstream": "https://github.com/huacnlee/omamail",
+      "branch": "icloud-imap-aliases",
+      "description": "Native email client and status bar unread badge for Gmail, HEY, and IMAP accounts.",
+      "enabled": true,
+      "category": "Communication"
     },
     {
       "id": "io.github.thisisgm.omapods",

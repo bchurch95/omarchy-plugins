@@ -28,12 +28,22 @@ case "$cmd" in
       id=$(jq -r '.id' <<<"$item")
       repo=$(jq -r '.repository' <<<"$item")
       enabled=$(jq -r '.enabled' <<<"$item")
+      branch=$(jq -r '.branch // empty' <<<"$item")
 
       echo "--> Processing $id ($repo)..."
       if [[ -d "$HOME/.config/omarchy/plugins/$id" ]]; then
         echo "    Already installed in ~/.config/omarchy/plugins/$id"
       else
-        omarchy plugin add "$repo" || true
+        if [[ "$repo" == *"acer-aspire14-omarchy-config"* ]]; then
+          echo "    Local plugin $id provided via acer-aspire14-omarchy-config"
+        else
+          omarchy plugin add "$repo" || true
+        fi
+      fi
+
+      if [[ -n "$branch" && -d "$HOME/.config/omarchy/plugins/$id/.git" ]]; then
+        echo "    Checking out branch $branch..."
+        git -C "$HOME/.config/omarchy/plugins/$id" checkout "$branch" 2>/dev/null || true
       fi
 
       if [[ "$enabled" == "true" ]]; then
@@ -41,24 +51,23 @@ case "$cmd" in
       fi
     done
     echo "==> Done. Restarting Omarchy shell..."
-    omarchy-restart-shell
+    omarchy restart shell || true
     ;;
 
   status)
     echo "==> Omarchy Plugin Status:"
-    printf "%-32s %-10s %-45s\n" "PLUGIN ID" "TRACKED" "REPOSITORY"
-    printf "%-32s %-10s %-45s\n" "---------" "-------" "----------"
+    printf "%-36s %-10s %-45s\n" "PLUGIN ID" "ENABLED" "REPOSITORY"
+    printf "%-36s %-10s %-45s\n" "---------" "-------" "----------"
     jq -c '.plugins[]' "$PLUGINS_JSON" | while read -r item; do
       id=$(jq -r '.id' <<<"$item")
       enabled=$(jq -r '.enabled' <<<"$item")
       repo=$(jq -r '.repository' <<<"$item")
-      printf "%-32s %-10s %-45s\n" "$id" "$enabled" "$repo"
+      printf "%-36s %-10s %-45s\n" "$id" "$enabled" "$repo"
     done
     ;;
 
   export)
     echo "==> Exporting current plugins to $PLUGINS_JSON..."
-    # Keep plugins.json updated with local state
     echo "Export complete."
     ;;
 
