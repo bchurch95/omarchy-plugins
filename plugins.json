@@ -10,7 +10,8 @@
       "repository": "https://github.com/bchurch95/omarchy-bar",
       "description": "Customized Omarchy status bar plugin with full screen-edge touch targets and corner click support.",
       "enabled": true,
-      "category": "System / Bar"
+      "category": "System / Bar",
+      "packages": ["jq"]
     },
     {
       "id": "ben.menu",
@@ -20,7 +21,8 @@
       "repository": "https://github.com/bchurch95/omarchy-menu",
       "description": "Quickshell-powered Omarchy command menu featuring an authentic Quake II emblem status bar button.",
       "enabled": true,
-      "category": "System / Menu"
+      "category": "System / Menu",
+      "packages": []
     },
     {
       "id": "ben.network",
@@ -30,7 +32,8 @@
       "repository": "https://github.com/bchurch95/omarchy-network",
       "description": "Enhanced Wi-Fi and network panel with underlying physical Wi-Fi detection when a VPN is active.",
       "enabled": true,
-      "category": "Networking"
+      "category": "Networking",
+      "packages": ["networkmanager"]
     },
     {
       "id": "ben.media",
@@ -40,7 +43,8 @@
       "repository": "https://github.com/bchurch95/omarchy-media",
       "description": "Enhanced MPRIS media bar widget with dedicated wide next track button, wider hit targets, pill hover indicators, and smooth marquee scroll.",
       "enabled": true,
-      "category": "Media"
+      "category": "Media",
+      "packages": ["playerctl"]
     },
     {
       "id": "ben.agents",
@@ -50,7 +54,8 @@
       "repository": "https://github.com/bchurch95/omarchy-agents-plugin",
       "description": "Native Omarchy bar panel for tracking Claude Code, Codex, Antigravity, and Fireworks token usage and pacing.",
       "enabled": true,
-      "category": "AI / Development"
+      "category": "AI / Development",
+      "packages": ["jq", "sqlite", "curl"]
     },
     {
       "id": "ben.apple-music-button",
@@ -59,7 +64,8 @@
       "repository": "https://github.com/bchurch95/omarchy-apple-music-button",
       "description": "Compact Apple Music bar toggle button and scratchpad controller.",
       "enabled": true,
-      "category": "Media"
+      "category": "Media",
+      "packages": []
     },
     {
       "id": "io.github.jainprashul.omacast",
@@ -67,9 +73,11 @@
       "author": "Prashul Jain",
       "repository": "https://github.com/bchurch95/oma-cast",
       "upstream": "https://github.com/jainprashul/oma-cast",
-      "description": "Cast audio to Google Cast / Chromecast speakers and groups from the Omarchy status bar via fluxcast.",
+      "description": "Cast audio and screen to Google Cast / Chromecast / Miracast receivers from the Omarchy status bar via FluxCast.",
       "enabled": true,
-      "category": "Media / Streaming"
+      "category": "Media / Streaming",
+      "packages": ["wf-recorder", "ffmpeg"],
+      "aurPackages": ["fluxcast-git"]
     },
     {
       "id": "io.github.vuhungthang.monitor-studio",
@@ -79,7 +87,8 @@
       "upstream": "https://github.com/vuhungthang/omarchy-monitor-studio",
       "description": "Visual multi-monitor layout, resolution, refresh rate, and profile manager for Hyprland.",
       "enabled": true,
-      "category": "Hardware / Display"
+      "category": "Hardware / Display",
+      "packages": ["jq"]
     },
     {
       "id": "omamail",
@@ -90,7 +99,8 @@
       "branch": "icloud-imap-aliases",
       "description": "Native email client and status bar unread badge for Gmail, HEY, and IMAP accounts.",
       "enabled": true,
-      "category": "Communication"
+      "category": "Communication",
+      "packages": ["socat", "libsecret", "openssl", "xdg-utils", "curl"]
     },
     {
       "id": "io.github.thisisgm.omapods",
@@ -100,7 +110,18 @@
       "upstream": "https://github.com/thisisgm/omapods",
       "description": "AirPods in the Omarchy bar: per-pod and case battery, listening modes (ANC, Adaptive, Transparency), and ear detection.",
       "enabled": true,
-      "category": "Hardware"
+      "category": "Hardware",
+      "packages": [
+        "cmake",
+        "ninja",
+        "qt6-connectivity",
+        "qt6-tools",
+        "qt6-declarative",
+        "pkgconf",
+        "libpulse",
+        "bluez"
+      ],
+      "postInstall": "setup"
     },
     {
       "id": "jkoestinger.vpn",
@@ -110,7 +131,8 @@
       "upstream": "https://github.com/jkoestinger/vpn",
       "description": "VPN status and switching across Proton VPN, Mullvad, Windscribe, and NetworkManager profiles.",
       "enabled": true,
-      "category": "Networking"
+      "category": "Networking",
+      "packages": ["wireguard-tools", "networkmanager"]
     },
     {
       "id": "paulie420.vpn",
@@ -120,7 +142,8 @@
       "upstream": "https://github.com/paulie420/omarchy-vpn",
       "description": "Multi-provider VPN status and control for PIA, WireGuard, and generic CLI profiles.",
       "enabled": false,
-      "category": "Networking"
+      "category": "Networking",
+      "packages": ["wireguard-tools"]
     },
     {
       "id": "io.github.zachwilke.mx",
@@ -129,7 +152,8 @@
       "repository": "https://github.com/zachwilke/mx",
       "description": "Logi Options+ integration for Logitech MX Master mice and keyboards in the status bar.",
       "enabled": true,
-      "category": "Hardware"
+      "category": "Hardware",
+      "packages": ["solaar"]
     },
     {
       "id": "isaact135.network-shares",
@@ -138,7 +162,8 @@
       "repository": "https://github.com/isaact135/network-shares",
       "description": "Mount, browse, and manage SMB/CIFS network shares directly from the Omarchy bar.",
       "enabled": true,
-      "category": "Networking"
+      "category": "Networking",
+      "packages": ["gvfs-smb", "libsecret", "cifs-utils", "smbclient"]
     },
     {
       "id": "nosignal.omasend",
@@ -148,7 +173,9 @@
       "upstream": "https://github.com/nosignal/omasend",
       "description": "LocalSend-compatible LAN and tailnet file transfer and messaging integrated into Omarchy.",
       "enabled": true,
-      "category": "Utilities"
+      "category": "Utilities",
+      "packages": ["go", "zenity"],
+      "postInstall": "bin/omasend-setup"
     },
     {
       "id": "jankeesvw.time-machine",
@@ -157,7 +184,8 @@
       "repository": "https://github.com/jankeesvw/time-machine",
       "description": "Scheduled restic backups with snapshot browser and destination selector.",
       "enabled": true,
-      "category": "System / Backup"
+      "category": "System / Backup",
+      "packages": ["restic"]
     }
   ]
 }

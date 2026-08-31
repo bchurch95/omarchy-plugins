@@ -2,31 +2,69 @@
 
 A curated collection, synchronization bundle, and repository index of custom, forked, and community plugins for the **[Omarchy Desktop Shell](https://github.com/basecamp/omarchy)**.
 
+Includes automated **dependency installation** (Arch official & AUR packages), **post-install compilation/setup scripts**, and an **interactive per-plugin picker**.
+
 ---
 
-## ⚡ Quick Sync & Installation
+## ⚡ Quick Install for New Users
 
-### Install all tracked plugins on a new machine
+### 1. One-Line Install & Interactive Picker
+Launch the interactive installer directly in your terminal:
+```bash
+curl -fsSL https://raw.githubusercontent.com/bchurch95/omarchy-plugins/main/install.sh | bash
+```
+
+### 2. Or Clone and Run
 ```bash
 git clone https://github.com/bchurch95/omarchy-plugins.git ~/omarchy-plugins
 cd ~/omarchy-plugins
-./sync.sh install
+./install.sh
 ```
 
 ---
 
-## 📦 Installed & Custom Plugins
+## 🛠️ CLI Usage & Features
+
+The `sync.sh` tool handles interactive selection, dependency resolution, plugin cloning, branch checkout, post-install setup hooks, and shell restarting.
+
+```bash
+# Launch interactive plugin picker (Select plugins with Space, confirm with Enter)
+./sync.sh pick
+
+# Install all enabled plugins and their dependencies automatically
+./sync.sh install
+
+# Install all plugins (including optional / disabled ones)
+./sync.sh install --all
+
+# Install a specific plugin by ID along with its dependencies
+./sync.sh install ben.media
+
+# Check or install missing package dependencies for all plugins
+./sync.sh deps
+
+# View catalog status, installation state, and dependency health
+./sync.sh status
+```
+
+---
+
+## 📦 Curated Plugins & Required Dependencies
+
+All dependencies are automatically detected and installed via `omarchy pkg add` (Pacman) and `omarchy pkg aur add` (AUR) during installation.
 
 ### 🚀 1. Custom & Forked First-Party Plugins
 
 Enhanced and maintained forks of Omarchy's core shell plugins:
 
-| Plugin | ID | Description | Repository / Install |
-| :--- | :--- | :--- | :--- |
-| **My Network** | `ben.network` | Enhanced Wi-Fi bar & panel with physical Wi-Fi and local IP detection when an active VPN tunnel routes default traffic. | [bchurch95/omarchy-network](https://github.com/bchurch95/omarchy-network)<br>`omarchy plugin add https://github.com/bchurch95/omarchy-network --enable` |
-| **My Media** | `ben.media` | Enhanced MPRIS media widget featuring a dedicated wide Next Track button (`󰒭`), enlarged play/pause hit targets, and hover pill highlights. | [bchurch95/omarchy-media](https://github.com/bchurch95/omarchy-media)<br>`omarchy plugin add https://github.com/bchurch95/omarchy-media --enable` |
-| **Apple Music Button** | `ben.apple-music-button` | Compact top bar toggle and dropdown scratchpad controller for the Apple Music web app. | [bchurch95/omarchy-apple-music-button](https://github.com/bchurch95/omarchy-apple-music-button)<br>`omarchy plugin add https://github.com/bchurch95/omarchy-apple-music-button --enable` |
-| **My Agents** | `ben.agents` | Native Omarchy status bar panel tracking Claude Code, Codex, and Fireworks token limits, pacing, and costs. | [bchurch95/omarchy-agents-plugin](https://github.com/bchurch95/omarchy-agents-plugin)<br>`omarchy plugin add https://github.com/bchurch95/omarchy-agents-plugin --enable` |
+| Plugin | ID | Description | Dependencies | Repository |
+| :--- | :--- | :--- | :--- | :--- |
+| **My Bar** | `ben.bar` | Customized Omarchy status bar plugin with full screen-edge touch targets and corner clicks. | `jq` | [bchurch95/omarchy-bar](https://github.com/bchurch95/omarchy-bar) |
+| **My Menu** | `ben.menu` | Quickshell-powered Omarchy command menu featuring an authentic Quake II emblem button. | *Core* | [bchurch95/omarchy-menu](https://github.com/bchurch95/omarchy-menu) |
+| **My Network** | `ben.network` | Enhanced Wi-Fi bar & panel with physical Wi-Fi and local IP detection when VPN is active. | `networkmanager` | [bchurch95/omarchy-network](https://github.com/bchurch95/omarchy-network) |
+| **My Media** | `ben.media` | MPRIS media widget with dedicated next track button (`󰒭`), enlarged hit targets, and hover pills. | `playerctl` | [bchurch95/omarchy-media](https://github.com/bchurch95/omarchy-media) |
+| **Apple Music** | `ben.apple-music-button` | Compact top bar toggle and dropdown scratchpad controller for Apple Music. | *Core* | [bchurch95/omarchy-apple-music-button](https://github.com/bchurch95/omarchy-apple-music-button) |
+| **My Agents** | `ben.agents` | Native Omarchy status bar panel tracking Claude Code, Codex, Antigravity, and Fireworks usage. | `jq`, `sqlite`, `curl` | [bchurch95/omarchy-agents-plugin](https://github.com/bchurch95/omarchy-agents-plugin) |
 
 ---
 
@@ -34,15 +72,18 @@ Enhanced and maintained forks of Omarchy's core shell plugins:
 
 Installed community plugins providing hardware control, network tools, and backups:
 
-| Plugin | ID | Author / Description | Repository / Install |
-| :--- | :--- | :--- | :--- |
-| **AirPods** | `io.github.thisisgm.omapods` | **GM**: AirPods battery levels (individual pods & case), listening mode controls (ANC, Adaptive, Transparency), and ear detection. | [bchurch95/omarchy-pods](https://github.com/bchurch95/omarchy-pods) *(fork)*<br>`omarchy plugin add https://github.com/bchurch95/omarchy-pods --enable` |
-| **VPN Switcher** | `jkoestinger.vpn` | **Justin Koestinger**: Multi-tool VPN switcher across Proton VPN, Mullvad, Windscribe, and NetworkManager connections from one bar icon. | [bchurch95/omarchy-vpn-jkoestinger](https://github.com/bchurch95/omarchy-vpn-jkoestinger) *(fork)*<br>`omarchy plugin add https://github.com/bchurch95/omarchy-vpn-jkoestinger --enable` |
-| **Multi-Provider VPN** | `paulie420.vpn` | **paulie420**: Multi-provider VPN status and control supporting PIA, WireGuard, and custom CLI profiles. | [bchurch95/omarchy-vpn](https://github.com/bchurch95/omarchy-vpn) *(fork)*<br>`omarchy plugin add https://github.com/bchurch95/omarchy-vpn --enable` |
-| **MX Control** | `io.github.zachwilke.mx` | **Zach Wilke**: Logi Options+ integration for Logitech MX Master mice and keyboards directly from the bar. | [zachwilke/mx](https://github.com/zachwilke/mx)<br>`omarchy plugin add https://github.com/zachwilke/mx --enable` |
-| **Network Shares** | `isaact135.network-shares` | **Isaac**: Mount, browse, and manage SMB/CIFS network shares from a status bar popup. | [isaact135/network-shares](https://github.com/isaact135/network-shares)<br>`omarchy plugin add https://github.com/isaact135/network-shares --enable` |
-| **Omasend** | `nosignal.omasend` | **Gavin Nugent**: LocalSend-compatible LAN and tailnet file sharing and messaging integrated into the desktop shell. | [bchurch95/omasend-quattro](https://github.com/bchurch95/omasend-quattro)<br>`omarchy plugin add https://github.com/bchurch95/omasend-quattro --enable` |
-| **Time Machine** | `jankeesvw.time-machine` | **Jankees**: Scheduled restic backups with snapshot browser and destination selector. | [jankeesvw/time-machine](https://github.com/jankeesvw/time-machine)<br>`omarchy plugin add https://github.com/jankeesvw/time-machine --enable` |
+| Plugin | ID | Author / Description | Dependencies | Repository |
+| :--- | :--- | :--- | :--- | :--- |
+| **AirPods** | `io.github.thisisgm.omapods` | **GM**: AirPods battery levels, ANC/Transparency modes, and ear detection. | `cmake`, `ninja`, `qt6-connectivity`, `qt6-tools`, `qt6-declarative`, `pkgconf`, `libpulse`, `bluez` | [bchurch95/omarchy-pods](https://github.com/bchurch95/omarchy-pods) |
+| **Oma Cast** | `io.github.jainprashul.omacast` | **Prashul Jain**: Cast audio & screen to Chromecast, DLNA, and Miracast via FluxCast. | `wf-recorder`, `ffmpeg`, `fluxcast-git` *(AUR)* | [bchurch95/oma-cast](https://github.com/bchurch95/oma-cast) |
+| **Monitor Studio** | `io.github.vuhungthang.monitor-studio` | **Thang Vu**: Visual multi-monitor layout, resolution, refresh rate, and profile manager. | `jq` | [bchurch95/omarchy-monitor-studio](https://github.com/bchurch95/omarchy-monitor-studio) |
+| **Omamail** | `omamail` | **Jason Lee**: Native email client and status bar unread badge for Gmail, HEY, and IMAP. | `socat`, `libsecret`, `openssl`, `xdg-utils`, `curl` | [bchurch95/omamail](https://github.com/bchurch95/omamail) |
+| **VPN Switcher** | `jkoestinger.vpn` | **Justin Koestinger**: Multi-tool VPN switcher across Proton VPN, Mullvad, Windscribe, and NM. | `wireguard-tools`, `networkmanager` | [bchurch95/omarchy-vpn-jkoestinger](https://github.com/bchurch95/omarchy-vpn-jkoestinger) |
+| **Multi-Provider VPN** | `paulie420.vpn` | **paulie420**: Multi-provider VPN status and control for PIA, WireGuard, and CLI profiles. | `wireguard-tools` | [bchurch95/omarchy-vpn](https://github.com/bchurch95/omarchy-vpn) |
+| **MX Control** | `io.github.zachwilke.mx` | **Zach Wilke**: Logi Options+ integration for Logitech MX Master mice and keyboards. | `solaar` | [zachwilke/mx](https://github.com/zachwilke/mx) |
+| **Network Shares** | `isaact135.network-shares` | **Isaac**: Mount, browse, and manage SMB/CIFS network shares from status bar. | `gvfs-smb`, `libsecret`, `cifs-utils`, `smbclient` | [isaact135/network-shares](https://github.com/isaact135/network-shares) |
+| **Omasend** | `nosignal.omasend` | **Gavin Nugent**: LocalSend-compatible LAN and tailnet file transfer and messaging. | `go`, `zenity` | [bchurch95/omasend-quattro](https://github.com/bchurch95/omasend-quattro) |
+| **Time Machine** | `jankeesvw.time-machine` | **Jankees**: Scheduled restic backups with snapshot browser and destination selector. | `restic` | [jankeesvw/time-machine](https://github.com/jankeesvw/time-machine) |
 
 ---
 
@@ -50,8 +91,9 @@ Installed community plugins providing hardware control, network tools, and backu
 
 ```
 omarchy-plugins/
-├── plugins.json             # Machine-readable inventory of all added Omarchy plugins
-├── sync.sh                  # Automation script to install and verify plugins
+├── plugins.json             # Machine-readable inventory with dependencies & post-install hooks
+├── sync.sh                  # Core CLI: interactive picker, dependency installer & sync
+├── install.sh               # Quick-start entry point for curl/bash and new users
 └── README.md                # Documentation and quick installation guide
 ```
 
