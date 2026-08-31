@@ -1,7 +1,17 @@
 {
   "version": 1,
-  "lastUpdated": "2026-08-29T20:48:00Z",
+  "lastUpdated": "2026-08-31T03:44:10Z",
   "plugins": [
+    {
+      "id": "ben.menu",
+      "name": "My Menu",
+      "author": "Ben Church",
+      "clonedFrom": "omarchy.menu",
+      "repository": "https://github.com/bchurch95/omarchy-menu",
+      "description": "Quickshell-powered Omarchy command menu featuring an authentic Quake II emblem status bar button.",
+      "enabled": true,
+      "category": "System / Menu"
+    },
     {
       "id": "ben.network",
       "name": "My Network",
