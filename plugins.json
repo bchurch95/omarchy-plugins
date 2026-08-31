@@ -1,7 +1,17 @@
 {
   "version": 1,
-  "lastUpdated": "2026-08-31T03:44:10Z",
+  "lastUpdated": "2026-08-31T13:08:00Z",
   "plugins": [
+    {
+      "id": "ben.bar",
+      "name": "My Bar",
+      "author": "Ben Church",
+      "clonedFrom": "omarchy.bar",
+      "repository": "https://github.com/bchurch95/omarchy-bar",
+      "description": "Customized Omarchy status bar plugin with full screen-edge touch targets and corner click support.",
+      "enabled": true,
+      "category": "System / Bar"
+    },
     {
       "id": "ben.menu",
       "name": "My Menu",
