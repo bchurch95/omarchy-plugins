@@ -186,6 +186,19 @@
       "enabled": true,
       "category": "System / Backup",
       "packages": ["restic"]
+    },
+    {
+      "id": "io.github.etroll.omarchy-airplay",
+      "name": "AirPlay & HomePods",
+      "author": "Erik Troll",
+      "repository": "https://github.com/bchurch95/omarchy-airplay",
+      "upstream": "https://github.com/ETroll/omarchy-airplay",
+      "description": "Apple HomePod AirPlay 2 synchronized multi-room streaming with live per-speaker volume sliders and Wayland desktop screen mirroring.",
+      "enabled": true,
+      "category": "Media / Streaming",
+      "packages": ["avahi", "jq", "pipewire", "pipewire-pulse", "pulseaudio-utils", "wireplumber"],
+      "aurPackages": ["owntone-server", "doubletake"],
+      "postInstall": "setup-homepod.sh"
     }
   ]
 }
