@@ -196,7 +196,21 @@
       "description": "Apple HomePod AirPlay 2 synchronized multi-room streaming with live per-speaker volume sliders and Wayland desktop screen mirroring.",
       "enabled": true,
       "category": "Media / Streaming",
-      "packages": ["avahi", "jq", "pipewire", "pipewire-pulse", "pulseaudio-utils", "wireplumber"],
+      "packages": [
+        "avahi",
+        "jq",
+        "pipewire",
+        "pipewire-pulse",
+        "pulseaudio-utils",
+        "wireplumber",
+        "libva-utils",
+        "gst-plugins-good",
+        "gst-plugins-bad",
+        "gst-plugin-pipewire",
+        "gst-plugin-qsv",
+        "onevpl-intel-gpu",
+        "intel-media-driver"
+      ],
       "aurPackages": ["owntone-server", "doubletake"],
       "postInstall": "setup-homepod.sh"
     }
