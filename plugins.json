@@ -14,6 +14,17 @@
       "packages": ["jq"]
     },
     {
+      "id": "ben.notifications",
+      "name": "My Notifications",
+      "author": "Ben Church",
+      "clonedFrom": "omarchy.notifications",
+      "repository": "https://github.com/bchurch95/omarchy-notifications",
+      "description": "Customized Omarchy notification daemon with dismiss close button and virtual display toast suppression.",
+      "enabled": true,
+      "category": "System / Notifications",
+      "packages": []
+    },
+    {
       "id": "ben.menu",
       "name": "My Menu",
       "author": "Ben Church",
